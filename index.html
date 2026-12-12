@@ -2939,7 +2939,11 @@ main{padding-top:58px}
 *{transition:none!important;animation:none!important}
 }
 </style>
-</head>
+<div id="menuMais" ...>
+...
+</div>
+
+<script src="esgotados.js"></script></head>
 <body>
 
 
@@ -3189,7 +3193,23 @@ const n = sacola.reduce((s,i)=>s+i.qtd,0);
 document.getElementById("sacolaCount").textContent = n;
 document.getElementById("sacolaTitN").textContent = `(${n})`;
 }
+document.getElementById("sacolaTitN").textContent = `${n}`;
+}
 
+/* baixa de estoque vinda do esgotados.js */
+(function(){
+  var e = window.ESGOTADOS || {};
+  Object.keys(e).forEach(function(id){
+    var p = PRODUTOS.find(function(x){ return x.id === id; });
+    if(!p || !p.estoque) return;
+    (e[id] || []).forEach(function(t){
+      if(Object.prototype.hasOwnProperty.call(p.estoque, t)) p.estoque[t] = 0;
+    });
+  });
+})();
+
+/* ================== UTILS ================== */
+const brl = v => ...
 /* ===================== UTILS ===================== */
 const brl = v => "R$ " + Number(v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
