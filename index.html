@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR" data-theme="light">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GRG Imports — Moda e Streetwear</title>
@@ -3103,7 +3104,7 @@ main{padding-top:58px}
 </footer>
 
 <div class="toast-bar" id="toast" role="status" aria-live="polite"></div>
-
+<script src="esgotados.js"></script>
 <script>
 document.addEventListener("click",e=>{const a=e.target.closest("#menuMais [data-painel]");if(a){e.preventDefault();document.getElementById("menuMais").hidden=true;abrirPainel(a.dataset.painel);}});
 /* ===================== DADOS ===================== */
@@ -3209,8 +3210,6 @@ document.getElementById("sacolaTitN").textContent = `${n}`;
 })();
 
 /* ================== UTILS ================== */
-const brl = v => ...
-/* ===================== UTILS ===================== */
 const brl = v => "R$ " + Number(v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function toast(msg){
