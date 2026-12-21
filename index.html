@@ -3192,11 +3192,10 @@ function salvarSacola(){ if(sacolaStore) sacolaStore.set(sacola); atualizarConta
 function atualizarContador(){
 const n = sacola.reduce((s,i)=>s+i.qtd,0);
 document.getElementById("sacolaCount").textContent = n;
-document.getElementById("sacolaTitN").textContent = `(${n})`;
-}
 document.getElementById("sacolaTitN").textContent = `${n}`;
 }
 
+/* baixa de estoque vinda do esgotados.js */
 /* baixa de estoque vinda do esgotados.js */
 (function(){
   var e = window.ESGOTADOS || {};
